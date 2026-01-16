@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Impuestos</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos básicos de tributos, diferencias entre impuesto, tasa y contribución especial, jurisdicciones nacional, provincial y municipal, sujetos del impuesto y elementos como objeto, base y alícuota.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Estudio de impuestos clave (Ingresos Brutos, Comercio e Industria, IVA y Ganancias), sus características, alícuotas, débitos y créditos fiscales, tipos de facturas y comparación entre régimen general y Monotributo.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos prácticos de cálculo de Ingresos Brutos y Comercio e Industria, liquidación de IVA, elección de régimen, fuentes de ganancia, exenciones y obligaciones de presentación de declaraciones juradas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Resolución de ejercicios operativos: determinación de bases imponibles, aplicación de alícuotas, armado de liquidaciones simples de IVA e Ingresos Brutos, obligaciones de monotributistas y responsables inscriptos, y síntesis de conceptos clave.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+       // ===== ACTIVIDADES: MÓDULO – IMPUESTOS (según manual FICDE) ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Definición',
+            title: 'Concepto de Tributo',
+            instruction: 'Con tus palabras: ¿qué es un tributo?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let puntos = 0;
+                if (v.includes('prestacion') || v.includes('pago') || v.includes('obligacion')) puntos++;
+                if (v.includes('estado') || v.includes('ente publico') || v.includes('gasto publico')) puntos++;
+                if (v.includes('ley') || v.includes('poder coactivo') || v.includes('sin contraprestacion')) puntos++;
+                return puntos >= 2;
+            },
+            tutor: 'Pensá en un pago obligatorio al Estado, fijado por ley, para financiar sus funciones.',
+            explanation: 'Los tributos son prestaciones de dinero que el Estado exige unilateralmente, en virtud de una ley, para financiar el gasto público y cumplir sus fines.'
+        },
+        {
+            type: 'text',
+            badge: 'Tipos',
+            title: 'Impuesto, Tasa y Contribución',
+            instruction: 'Menciona la diferencia entre impuesto, tasa y contribución especial.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('impuesto') && v.includes('sin contraprestacion')) ||
+                    (v.includes('tasa') && v.includes('servicio') && v.includes('especial')) ||
+                    (v.includes('contribucion') && v.includes('beneficio') && v.includes('obra publica'))
+                );
+            },
+            tutor: 'Recordá: impuesto sin contraprestación directa; tasa vinculada a un servicio; contribución ligada a un beneficio especial.',
+            explanation: 'El impuesto se cobra sin contraprestación directa; la tasa se paga por un servicio público que beneficia especialmente al contribuyente; la contribución especial se origina en beneficios individuales derivados de obras o actividades públicas.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Jurisdicción',
+            title: 'Jurisdicciones de los Impuestos',
+            instruction: 'Marca en verde afirmaciones correctas sobre la jurisdicción de los tributos.',
+            items: [
+                { text: 'Hay impuestos nacionales, provinciales y municipales', color: 'green' },
+                { text: 'Solo la Nación puede cobrar tributos en Argentina', color: 'red' },
+                { text: 'Los impuestos provinciales los administra cada Dirección de Rentas', color: 'green' },
+                { text: 'Los municipios solo recaudan tasas y contribuciones', color: 'green' }
+            ],
+            tutor: 'Pensá en el esquema federal: Nación, Provincias y Municipios tienen potestad tributaria.',
+            explanation: 'En Argentina existen tributos nacionales, provinciales y municipales; las provincias administran sus propios impuestos y los municipios recaudan principalmente tasas y contribuciones.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Nacionales',
+            title: 'Impuestos Nacionales',
+            instruction: 'Selecciona impuestos de jurisdicción nacional.',
+            items: [
+                { text: 'Impuesto a las Ganancias', correct: true },
+                { text: 'Impuesto al Valor Agregado (IVA)', correct: true },
+                { text: 'Impuesto sobre los Débitos y Créditos bancarios', correct: true },
+                { text: 'Impuesto sobre los Ingresos Brutos', correct: false }
+            ],
+            tutor: 'Revisá la lista de principales impuestos nacionales del manual.',
+            explanation: 'Entre los principales impuestos nacionales se encuentran Ganancias, IVA, Ganancia Mínima Presunta, Débitos y Créditos en cuentas bancarias, internos y Bienes Personales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Provinciales',
+            title: 'Impuestos Provinciales y Municipales',
+            instruction: 'Selecciona tributos que correspondan al ámbito provincial o municipal.',
+            items: [
+                { text: 'Impuesto sobre los Ingresos Brutos', correct: true },
+                { text: 'Impuesto de Sellos', correct: true },
+                { text: 'Impuesto Inmobiliario', correct: true },
+                { text: 'Tasa de Comercio, Industria y Servicios', correct: true }
+            ],
+            tutor: 'Ingresos Brutos, Sellos e Inmobiliario son provinciales; Comercio e Industria es municipal.',
+            explanation: 'Los impuestos provinciales incluyen Ingresos Brutos, Sellos e Inmobiliario, mientras que las municipalidades obtienen recursos de tasas y contribuciones como Comercio e Industria.'
+        },
+        {
+            type: 'text',
+            badge: 'Sujetos',
+            title: 'Sujetos del Impuesto',
+            instruction: '¿Quién es el sujeto activo y quién el sujeto pasivo de un impuesto?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('sujeto activo') &&
+                    (v.includes('estado') || v.includes('fisco')) &&
+                    v.includes('sujeto pasivo') &&
+                    (v.includes('obligacion') || v.includes('pagar') || v.includes('contribuyente'))
+                );
+            },
+            tutor: 'El sujeto activo tiene derecho a exigir el impuesto; el pasivo está obligado a pagarlo.',
+            explanation: 'El sujeto activo es el Estado u órgano que tiene derecho a exigir el tributo; el sujeto pasivo es quien tiene la obligación legal de pagarlo.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Elementos',
+            title: 'Elementos del Impuesto',
+            instruction: 'Completa con tres elementos básicos de un impuesto.',
+            blanks: ['Objeto', 'Sujeto', 'Alícuota'],
+            tutor: 'El manual menciona objeto, sujetos, alícuota, fuente, base y unidad.',
+            explanation: 'Entre los elementos del impuesto se destacan el objeto o hecho imponible, los sujetos y la alícuota que se aplica sobre la base para determinar el tributo.'
+        },
+        {
+            type: 'text',
+            badge: 'Fines',
+            title: 'Fines de los Impuestos',
+            instruction: 'Menciona al menos dos fines económicos o sociales de los impuestos además de recaudar.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('redistrib') ||
+                    v.includes('eficiencia') ||
+                    v.includes('proteccion') ||
+                    v.includes('fomento') ||
+                    v.includes('desarrollo')
+                );
+            },
+            tutor: 'Pensá en redistribución del ingreso, corrección de fallas del mercado y fomento económico.',
+            explanation: 'Además de recaudar, los impuestos pueden buscar redistribuir el ingreso, mejorar la eficiencia económica, proteger sectores estratégicos y fomentar el desarrollo regional.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Alícuota',
+            title: 'Concepto de Alícuota',
+            instruction: 'Marca en verde enunciados correctos sobre la alícuota.',
+            items: [
+                { text: 'Es la proporción fijada por ley para calcular el impuesto', color: 'green' },
+                { text: 'Aplicada a la base imponible determina el monto del impuesto', color: 'green' },
+                { text: 'Siempre es igual al 21 %', color: 'red' },
+                { text: 'Puede ser proporcional, progresiva o diferenciada', color: 'green' }
+            ],
+            tutor: 'La alícuota es una parte proporcional del total que se usa para medir el tributo.',
+            explanation: 'La alícuota es la parte o proporción establecida por ley que, aplicada a la base imponible, determina el monto del impuesto a ingresar.'
+        },
+        {
+            type: 'text',
+            badge: 'Objetivo',
+            title: 'Objetivo de la Materia Impuestos',
+            instruction: 'Indica un objetivo central de la materia Impuestos para el Auxiliar Administrativo-Contable.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('libro iva') ||
+                    v.includes('compras y ventas') ||
+                    v.includes('monotributo') ||
+                    v.includes('categorizacion') ||
+                    v.includes('asesorar')
+                );
+            },
+            tutor: 'El objetivo es manejar IVA y Monotributo a nivel operativo.',
+            explanation: 'La materia busca que el alumno pueda confeccionar Libros IVA Compras y Ventas y asesorar sobre la categorización en el Monotributo, comprendiendo los tributos más relevantes.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'IIBB',
+            title: 'Impuesto a los Ingresos Brutos',
+            instruction: 'Explica brevemente qué grava el Impuesto sobre los Ingresos Brutos.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('actividad econom') ||
+                    v.includes('ventas netas') ||
+                    v.includes('ingresos brutos') ||
+                    v.includes('lucro')
+                );
+            },
+            tutor: 'Pensá en el ejercicio de actividades con fines de lucro dentro de una jurisdicción provincial.',
+            explanation: 'El Impuesto sobre los Ingresos Brutos grava el ejercicio habitual de actividades económicas con fines de lucro, calculado en general sobre las ventas netas dentro de una provincia.'
+        },
+        {
+            type: 'checklist',
+            badge: 'IIBB Caracter',
+            title: 'Características de Ingresos Brutos',
+            instruction: 'Selecciona características del impuesto sobre los Ingresos Brutos.',
+            items: [
+                { text: 'Plurifásico y acumulativo', correct: true },
+                { text: 'Regresivo', correct: true },
+                { text: 'Proporcional', correct: true },
+                { text: 'Impuesto nacional', correct: false }
+            ],
+            tutor: 'Recordá que es provincial, plurifásico, proporcional e indirecto.',
+            explanation: 'Ingresos Brutos es un impuesto provincial, plurifásico, proporcional e indirecto, que tiende a ser regresivo porque no considera la capacidad contributiva.'
+        },
+        {
+            type: 'traffic',
+            badge: 'IIBB Cálculo',
+            title: 'Cálculo de Ingresos Brutos',
+            instruction: 'Marca en verde lo correcto sobre el cálculo del impuesto a los Ingresos Brutos.',
+            items: [
+                { text: 'Se aplica una alícuota sobre las ventas netas del período', color: 'green' },
+                { text: 'El resultado es el monto del impuesto a ingresar', color: 'green' },
+                { text: 'No depende de la base imponible', color: 'red' },
+                { text: 'Es un impuesto de liquidación por período fiscal', color: 'green' }
+            ],
+            tutor: 'El ejemplo del manual muestra IIBB = Ventas netas × alícuota.',
+            explanation: 'El impuesto se determina aplicando la alícuota fijada por ley sobre la base imponible de ventas netas en cada período fiscal.'
+        },
+        {
+            type: 'text',
+            badge: 'IVA',
+            title: 'Concepto de IVA',
+            instruction: 'Describe brevemente qué es el Impuesto al Valor Agregado (IVA).',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('indirect') ||
+                    v.includes('gasto') ||
+                    v.includes('consumidor final') ||
+                    v.includes('valor agregado')
+                );
+            },
+            tutor: 'Pensá en un impuesto al gasto que se traslada al consumidor final y se calcula sobre el valor agregado.',
+            explanation: 'El IVA es un impuesto indirecto al gasto que grava el valor agregado en cada etapa de producción y comercialización, pero es soportado en última instancia por el consumidor final.'
+        },
+        {
+            type: 'checklist',
+            badge: 'IVA Caracter',
+            title: 'Características del IVA',
+            instruction: 'Selecciona características propias del IVA.',
+            items: [
+                { text: 'Impuesto no acumulativo', correct: true },
+                { text: 'Se determina por diferencia entre débito y crédito fiscal', correct: true },
+                { text: 'Grava cada venta en la cadena productiva', correct: true },
+                { text: 'Solo se aplica en la venta al consumidor final', correct: false }
+            ],
+            tutor: 'Es plurifásico pero no acumulativo gracias al sistema de crédito y débito fiscal.',
+            explanation: 'El IVA es un impuesto plurifásico y no acumulativo que se liquida como diferencia entre el débito fiscal de las ventas y el crédito fiscal de las compras.'
+        },
+        {
+            type: 'traffic',
+            badge: 'IVA Alicuotas',
+            title: 'Alícuotas del IVA',
+            instruction: 'Marca en verde enunciados correctos sobre alícuotas del IVA en Argentina.',
+            items: [
+                { text: 'Existe una alícuota general del 21 %', color: 'green' },
+                { text: 'Hay una alícuota reducida del 10,5 % para ciertas actividades', color: 'green' },
+                { text: 'La alícuota acrecentada es del 27 % para algunos servicios', color: 'green' },
+                { text: 'Todas las operaciones pagan siempre la misma alícuota', color: 'red' }
+            ],
+            tutor: 'El manual distingue alícuota general, reducida y acrecentada según la operación.',
+            explanation: 'Las alícuotas de IVA vigentes incluyen una general del 21 %, una reducida del 10,5 % para ciertos bienes y una acrecentada del 27 % para servicios como luz, gas y telecomunicaciones.'
+        },
+        {
+            type: 'text',
+            badge: 'Débito/Crédito',
+            title: 'Débito y Crédito Fiscal',
+            instruction: 'Explica qué representan el débito fiscal y el crédito fiscal en IVA.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('debito') &&
+                    v.includes('ventas') &&
+                    v.includes('credito') &&
+                    (v.includes('compras') || v.includes('insumos'))
+                );
+            },
+            tutor: 'El débito surge del IVA facturado en ventas; el crédito, del IVA pagado en compras.',
+            explanation: 'El débito fiscal es el IVA repercutido en las ventas realizadas, mientras que el crédito fiscal es el IVA pagado en las compras, obras y servicios, deducible del débito para determinar el impuesto a ingresar.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Facturas',
+            title: 'Tipos de Facturas en IVA',
+            instruction: 'Selecciona afirmaciones correctas sobre Facturas A, B y C.',
+            items: [
+                { text: 'Factura A se emite de Responsable Inscripto a Responsable Inscripto', correct: true },
+                { text: 'Factura B se emite de Responsable Inscripto a consumidor final o monotributista', correct: true },
+                { text: 'Factura C la emiten monotributistas y exentos', correct: true },
+                { text: 'Factura C siempre discrimina el IVA', correct: false }
+            ],
+            tutor: 'Cada tipo de factura refleja la condición frente al IVA del emisor y del receptor.',
+            explanation: 'Las Facturas A discriminan el IVA entre responsables inscriptos; las B se emiten a consumidores finales, exentos y monotributistas; las C las emiten sujetos no inscriptos en IVA, sin discriminar el impuesto.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Monotributo',
+            title: 'Régimen Simplificado',
+            instruction: 'Marca en verde afirmaciones correctas sobre el Monotributo.',
+            items: [
+                { text: 'Unifica IVA y Ganancias en un solo pago mensual', color: 'green' },
+                { text: 'Incluye componente impositivo y previsional', color: 'green' },
+                { text: 'Exige llevar Libros IVA Compras y Ventas', color: 'red' },
+                { text: 'Tiene límites de facturación y otros parámetros para permanecer en el régimen', color: 'green' }
+            ],
+            tutor: 'Monotributo simplifica obligaciones para pequeños contribuyentes.',
+            explanation: 'El Monotributo es un régimen simplificado con cuota fija que integra IVA, Ganancias y aportes previsionales, sujeto a límites de ingresos, superficie, energía y alquileres.'
+        },
+        {
+            type: 'text',
+            badge: 'Ganancias',
+            title: 'Impuesto a las Ganancias',
+            instruction: '¿Sobre qué base se aplica el Impuesto a las Ganancias?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('renta') ||
+                    v.includes('utilidad') ||
+                    v.includes('ganancia neta') ||
+                    (v.includes('ingresos') && v.includes('gastos'))
+                );
+            },
+            tutor: 'Pensá en la diferencia entre ingresos y gastos deducibles durante un período.',
+            explanation: 'El Impuesto a las Ganancias grava las utilidades o rentas obtenidas en el período, determinadas como diferencia entre ingresos y gastos y deducciones admitidas.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Ganancias Datos',
+            title: 'Datos clave de Ganancias',
+            instruction: 'Selecciona enunciados correctos sobre el Impuesto a las Ganancias.',
+            items: [
+                { text: 'Es un típico impuesto a la utilidad', correct: true },
+                { text: 'Personas físicas tributan con alícuotas progresivas entre 9 % y 35 %', correct: true },
+                { text: 'Personas jurídicas tributan a una tasa fija del 35 %', correct: true },
+                { text: 'Solo grava rentas de fuente extranjera', correct: false }
+            ],
+            tutor: 'El impuesto alcanza a rentas de fuente argentina y, para residentes, también del exterior.',
+            explanation: 'Ganancias es un impuesto nacional a la utilidad, con escala progresiva para personas físicas y tasa fija para sociedades, aplicable a rentas de fuente argentina y extranjera en residentes.'
+        }
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'IIBB Escena',
+            title: 'Cálculo de Ingresos Brutos',
+            instruction: 'Una empresa tuvo ventas netas por 85.000 en el mes y la alícuota de IIBB es 4 %. ¿Cómo explicarías el cálculo del impuesto?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('85000') &&
+                    (v.includes('4') || v.includes('0,04')) &&
+                    (v.includes('3400') || v.includes('3.400'))
+                );
+            },
+            tutor: 'Multiplicá las ventas netas por la alícuota para obtener el impuesto.',
+            explanation: 'El impuesto se calcula como 85.000 × 4 %, resultando en 3.400 de Ingresos Brutos a ingresar por el período.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Comercio',
+            title: 'Impuesto Comercio e Industria',
+            instruction: 'Marca en verde enunciados correctos sobre el Impuesto de Comercio e Industria.',
+            items: [
+                { text: 'Es un tributo municipal sobre ventas netas', color: 'green' },
+                { text: 'Se liquida en forma mensual', color: 'green' },
+                { text: 'Tiene una mecánica similar al Impuesto sobre los Ingresos Brutos', color: 'green' },
+                { text: 'Solo se paga una vez al año', color: 'red' }
+            ],
+            tutor: 'Es un impuesto local, generalmente calculado como alícuota sobre ventas netas.',
+            explanation: 'El Impuesto de Comercio e Industria es un gravamen municipal que se liquida mensualmente sobre las ventas netas, con una lógica similar a Ingresos Brutos.'
+        },
+        {
+            type: 'checklist',
+            badge: 'IVA Escenario',
+            title: 'Liquidación básica de IVA',
+            instruction: 'Selecciona los pasos correctos para liquidar el IVA mensual.',
+            items: [
+                { text: 'Sumar el IVA débito de todas las ventas del período', correct: true },
+                { text: 'Sumar el IVA crédito de todas las compras del período', correct: true },
+                { text: 'Restar crédito fiscal al débito fiscal', correct: true },
+                { text: 'Aplicar nuevamente la alícuota sobre la diferencia obtenida', correct: false }
+            ],
+            tutor: 'La diferencia entre débito y crédito fiscal determina el IVA a pagar o saldo a favor.',
+            explanation: 'Para liquidar el IVA se determina el débito fiscal de ventas, el crédito fiscal de compras y se calcula la diferencia para obtener el impuesto a ingresar o el crédito a trasladar.'
+        },
+        {
+            type: 'text',
+            badge: 'IVA Caso',
+            title: 'Caso práctico de IVA',
+            instruction: 'Un profesional factura honorarios por 15.000 más IVA y paga 5.000 más IVA de alquiler. ¿Qué IVA debe ingresar?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('3150') &&
+                    v.includes('1050') &&
+                    (v.includes('2100') || v.includes('2.100'))
+                );
+            },
+            tutor: 'Usá el ejemplo del arquitecto: débito 3.150, crédito 1.050, IVA a pagar 2.100.',
+            explanation: 'El IVA débito es 3.150, el crédito 1.050; la diferencia es 2.100 de IVA a pagar en el período.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Regímenes',
+            title: 'Régimen General vs Simplificado',
+            instruction: 'Marca en verde lo correcto respecto al régimen general y al régimen simplificado.',
+            items: [
+                { text: 'En el régimen general se liquidan IVA y Ganancias por separado', color: 'green' },
+                { text: 'En el Monotributo se paga una cuota fija que incluye impuesto y aportes', color: 'green' },
+                { text: 'En el régimen general se deben llevar registros contables obligatorios', color: 'green' },
+                { text: 'En el Monotributo no existen límites de facturación', color: 'red' }
+            ],
+            tutor: 'Compará las obligaciones formales y materiales de cada régimen.',
+            explanation: 'El régimen general exige liquidar impuestos por separado, llevar contabilidad y soportar más controles; el régimen simplificado concentra pagos en una cuota fija y tiene límites para permanecer.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Monotributo Escenario',
+            title: 'Pequeño contribuyente',
+            instruction: 'Selecciona condiciones típicas de un pequeño contribuyente adherido al Monotributo.',
+            items: [
+                { text: 'Persona física o sociedad unipersonal', correct: true },
+                { text: 'Cuota fija mensual según categoría', correct: true },
+                { text: 'Facturación anual dentro de los topes establecidos', correct: true },
+                { text: 'Obligación de presentar declaraciones juradas de IVA mensuales', correct: false }
+            ],
+            tutor: 'Monotributo está pensado para pequeños contribuyentes con parámetros limitados.',
+            explanation: 'Los pequeños contribuyentes pueden adherir al Monotributo si cumplen con límites de ingresos y otros parámetros, pagando una cuota fija mensual y simplificando sus obligaciones.'
+        },
+        {
+            type: 'text',
+            badge: 'Ganancias Fuentes',
+            title: 'Fuentes de Ganancia',
+            instruction: 'Menciona al menos dos tipos de rentas que grava el Impuesto a las Ganancias.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('rentas del suelo') ||
+                    v.includes('locacion de inmuebles') ||
+                    v.includes('capitales') ||
+                    v.includes('empresas') ||
+                    v.includes('trabajo personal')
+                );
+            },
+            tutor: 'Recordá las cuatro categorías: suelo, capitales, empresas y trabajo personal.',
+            explanation: 'Ganancias grava rentas del suelo, renta de capitales, renta de empresas y auxiliares del comercio, y renta del trabajo personal, cada una con reglas específicas.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Exenciones',
+            title: 'Exenciones en Ganancias',
+            instruction: 'Marca en verde ganancias que suelen estar exentas del Impuesto a las Ganancias.',
+            items: [
+                { text: 'Utilidades de sociedades cooperativas', color: 'green' },
+                { text: 'Ganancias de instituciones religiosas y de beneficencia', color: 'green' },
+                { text: 'Todas las remuneraciones de trabajadores en relación de dependencia', color: 'red' },
+                { text: 'Intereses de depósitos en caja de ahorro y plazos fijos en entidades financieras', color: 'green' }
+            ],
+            tutor: 'Revisá el artículo de exenciones objetivas y subjetivas del impuesto.',
+            explanation: 'La ley exime, entre otros, a cooperativas, instituciones religiosas y de beneficencia e intereses de ciertos depósitos, de acuerdo con el artículo de exenciones.'
+        },
+        {
+            type: 'checklist',
+            badge: 'DDJJ',
+            title: 'Declaración Jurada de Ganancias',
+            instruction: 'Selecciona quiénes están obligados a presentar declaración jurada de Ganancias.',
+            items: [
+                { text: 'Personas físicas con ganancias que superan el mínimo no imponible', correct: true },
+                { text: 'Sucesiones indivisas a través de sus administradores', correct: true },
+                { text: 'Sociedades comerciales al cierre de su ejercicio', correct: true },
+                { text: 'Personas sin ingresos ni bienes', correct: false }
+            ],
+            tutor: 'La obligación de DDJJ depende del tipo de contribuyente y del nivel de ingreso.',
+            explanation: 'Deben presentar declaración jurada las personas físicas con ganancias imponibles, sucesiones indivisas y diversos tipos de entes y sociedades.'
+        },
+        {
+            type: 'text',
+            badge: 'Alícuota Escenario',
+            title: 'Aplicación de Alícuota',
+            instruction: 'Explica qué diferencia hay entre una alícuota proporcional y una alícuota progresiva.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('misma tasa') ||
+                    v.includes('proporcional') ||
+                    v.includes('aumenta') ||
+                    v.includes('escala') ||
+                    v.includes('tramo')
+                );
+            },
+            tutor: 'Pensá en una tasa única versus una escala que aumenta por tramos.',
+            explanation: 'Una alícuota proporcional aplica la misma tasa a toda la base, mientras que una alícuota progresiva aumenta por tramos de base imponible, haciendo que las rentas mayores tributen a tasas más altas.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'IIBB Práctico',
+            title: 'Cálculo IIBB Empresa',
+            instruction: 'Selecciona los pasos correctos para calcular el Impuesto sobre los Ingresos Brutos de un mes.',
+            items: [
+                { text: 'Determinar las ventas netas del período', correct: true },
+                { text: 'Aplicar la alícuota provincial correspondiente a la actividad', correct: true },
+                { text: 'Restar el IVA de las ventas antes de calcular el impuesto', correct: false },
+                { text: 'Obtener el monto del impuesto multiplicando base por alícuota', correct: true }
+            ],
+            tutor: 'Usá la estructura del ejemplo numérico de IIBB del manual.',
+            explanation: 'Para calcular IIBB se identifican ventas netas, se aplica la alícuota de la actividad y se obtiene el impuesto como producto de ambos.'
+        },
+        {
+            type: 'text',
+            badge: 'IVA Liquidación',
+            title: 'Pasos de Liquidación de IVA',
+            instruction: 'Describe brevemente el procedimiento para liquidar el IVA mensual según AFIP.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('ventas') &&
+                    v.includes('compras') &&
+                    v.includes('debito') &&
+                    v.includes('credito') &&
+                    (v.includes('diferencia') || v.includes('restar'))
+                );
+            },
+            tutor: 'Pensá en recopilar facturas de ventas y compras, sumar IVA y calcular la diferencia.',
+            explanation: 'La liquidación implica sumar el IVA débito de ventas, el IVA crédito de compras y restar crédito a débito para determinar el impuesto a pagar o el saldo a favor.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Elementos Impuesto',
+            title: 'Elementos del Impuesto',
+            instruction: 'Completa con cuatro elementos del impuesto (palabras clave).',
+            blanks: ['Objeto', 'Sujeto', 'Base', 'Alícuota'],
+            tutor: 'El manual destaca objeto (hecho imponible), sujetos, base imponible, alícuota, fuente y unidad.',
+            explanation: 'Todo impuesto se define por su objeto, sujetos, base imponible y alícuota, entre otros elementos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Monotributo Práctico',
+            title: 'Obligaciones del Monotributista',
+            instruction: 'Marca en verde las obligaciones típicas de un monotributista.',
+            items: [
+                { text: 'Pagar una cuota fija mensual antes del día 20', color: 'green' },
+                { text: 'Realizar recategorización semestral', color: 'green' },
+                { text: 'Emitir Factura C con la leyenda “Responsable Monotributo”', color: 'green' },
+                { text: 'Presentar declaración jurada mensual de IVA', color: 'red' }
+            ],
+            tutor: 'Recordá vencimientos, facturación y recategorización del régimen simplificado.',
+            explanation: 'El monotributista debe pagar una cuota mensual, emitir Factura C y recategorizarse semestralmente, sin liquidar IVA por separado.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Régimen General',
+            title: 'Responsable Inscripto',
+            instruction: 'Selecciona obligaciones de un responsable inscripto en IVA y Ganancias.',
+            items: [
+                { text: 'Inscribirse en IVA y Ganancias', correct: true },
+                { text: 'Liquidar IVA mensualmente por declaración jurada', correct: true },
+                { text: 'Llevar registros contables obligatorios', correct: true },
+                { text: 'Pagar un único importe fijo sin depender de ventas', correct: false }
+            ],
+            tutor: 'Compará las exigencias con las del Monotributo.',
+            explanation: 'El responsable inscripto liquida IVA y Ganancias según resultados, lleva contabilidad formal y presenta declaraciones juradas periódicas.'
+        },
+        {
+            type: 'text',
+            badge: 'Ganancias Base',
+            title: 'Determinación de la Base en Ganancias',
+            instruction: 'Indica qué pasos básicos se siguen para determinar la ganancia neta sujeta a impuesto.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('ingresos') &&
+                    v.includes('gastos') &&
+                    (v.includes('deduccion') || v.includes('deducible') || v.includes('minimo no imponible'))
+                );
+            },
+            tutor: 'Pensá en ingresos menos gastos deducibles y deducciones personales.',
+            explanation: 'Se parte de los ingresos brutos, se restan gastos y deducciones admitidas y se aplican mínimos y cargas de familia para obtener la ganancia neta sujeta al impuesto.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Exenciones IVA',
+            title: 'Operaciones Exentas de IVA',
+            instruction: 'Marca en verde operaciones que suelen estar exentas de IVA.',
+            items: [
+                { text: 'Ventas de libros y diarios', color: 'green' },
+                { text: 'Exportaciones', color: 'green' },
+                { text: 'Servicio doméstico', color: 'green' },
+                { text: 'Venta de todos los productos electrónicos', color: 'red' }
+            ],
+            tutor: 'Revisá la lista de bienes y servicios exentos de IVA.',
+            explanation: 'Están exentos, entre otros, libros y diarios, ciertos servicios educativos y de salud, transporte de corta distancia, servicio doméstico y exportaciones.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Ret/Percep',
+            title: 'Retenciones y Percepciones de IVA',
+            instruction: 'Selecciona afirmaciones correctas sobre retenciones y percepciones de IVA.',
+            items: [
+                { text: 'Un agente de percepción cobra un adicional de IVA en sus ventas', correct: true },
+                { text: 'Una retención se descuenta al pagar la factura a un proveedor', correct: true },
+                { text: 'Las percepciones y retenciones generan créditos o débitos a computar en la liquidación', correct: true },
+                { text: 'No se documentan, por lo que no pueden usarse en la DDJJ', correct: false }
+            ],
+            tutor: 'El manual explica el rol de agentes de percepción y retención designados por AFIP.',
+            explanation: 'Las percepciones se cobran al cliente como adelanto del impuesto; las retenciones se descuentan a proveedores, y ambas deben documentarse para computarse en la liquidación.'
+        },
+        {
+            type: 'text',
+            badge: 'Comparación',
+            title: 'Elección de Régimen',
+            instruction: 'Menciona un criterio importante para elegir entre Monotributo y régimen general.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('ingresos brutos') ||
+                    v.includes('facturacion') ||
+                    v.includes('topes') ||
+                    v.includes('carga tributaria') ||
+                    v.includes('obligaciones formales')
+                );
+            },
+            tutor: 'Considerá nivel de facturación, estructura de costos y obligaciones administrativas.',
+            explanation: 'La elección depende de factores como nivel de ingresos, límites del Monotributo, estructura de costos y la conveniencia entre carga tributaria y obligaciones formales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Síntesis',
+            title: 'Resumen de Conceptos',
+            instruction: 'Selecciona conceptos que se trabajan a lo largo del módulo de Impuestos.',
+            items: [
+                { text: 'Tributos: impuestos, tasas y contribuciones especiales', correct: true },
+                { text: 'Jurisdicciones nacional, provincial y municipal', correct: true },
+                { text: 'Regímenes general y simplificado (Monotributo)', correct: true },
+                { text: 'Estados contables internos de gestión', correct: false }
+            ],
+            tutor: 'Este módulo integra tipos de tributos, jurisdicción y regímenes tributarios básicos.',
+            explanation: 'El módulo aborda la clasificación de tributos, sus elementos, las distintas jurisdicciones y los regímenes general y simplificado para contribuyentes.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
